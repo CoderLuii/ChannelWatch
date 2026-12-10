@@ -16,7 +16,7 @@ del _sys
 import os
 from pathlib import Path
 
-__version__ = "1.7.0"
+__version__ = "1.7.1"
 __app_name__ = "ChannelWatch"
 
 

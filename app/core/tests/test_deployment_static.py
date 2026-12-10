@@ -51,7 +51,7 @@ def test_dockerfile_pins_reviewed_official_python_base_for_both_python_stages():
 
     pinned_base = (
         "python:3.14-slim-bookworm@sha256:"
-        "945c2676dc2b18e0c1f16879244122c57c0ffede60006bf3df159c507a31bcae"
+        "b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7"
     )
     assert dockerfile.count(f"FROM {pinned_base}") == 2
     assert f"FROM {pinned_base} AS python-deps" in dockerfile

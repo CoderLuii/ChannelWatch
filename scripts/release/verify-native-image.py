@@ -271,7 +271,9 @@ def _preservation(runner: Runner, container: str) -> dict[str, str]:
     return result
 
 
-def _image_runtime_identity(runner: Runner, container: str, version: str) -> int:
+def _image_runtime_identity(
+    runner: Runner, container: str, version: str, python_version: str = IMAGE_PYTHON_VERSION
+) -> int:
     probe = (
         "import json,platform,runpy,sys;sys.path.insert(0,'/app');"
         "scope=runpy.run_path('/app/core/runtime_launcher.py');"
@@ -298,7 +300,7 @@ def _image_runtime_identity(runner: Runner, container: str, version: str) -> int
     ):
         raise NativeImageError("Candidate image did not report the expected protocol-4 identity.")
     if (
-        identity.get("python_version") != IMAGE_PYTHON_VERSION
+        identity.get("python_version") != python_version
         or identity.get("python_executable") != "/venv/bin/python"
         or identity.get("python_prefix") != "/venv"
     ):
@@ -307,6 +309,7 @@ def _image_runtime_identity(runner: Runner, container: str, version: str) -> int
 
 
 def qualify(args: argparse.Namespace, *, runner: Runner = subprocess.run) -> dict[str, Any]:
+    image_python_version = getattr(args, "image_python_version", IMAGE_PYTHON_VERSION)
     archive = args.oci_archive.absolute()
     descriptor_path = args.descriptor.absolute()
     if _sha(archive) != args.expected_archive_sha256 or _sha(descriptor_path) != args.expected_descriptor_sha256:
@@ -375,7 +378,7 @@ def qualify(args: argparse.Namespace, *, runner: Runner = subprocess.run) -> dic
             container_created = True
             port = _published_port(runner, container)
             startup = _wait_ready(port, args.startup_timeout)
-            launcher_protocol = _image_runtime_identity(runner, container, args.version)
+            launcher_protocol = _image_runtime_identity(runner, container, args.version, image_python_version)
             cli = _run(runner, ["docker", "exec", container, "/usr/local/bin/channelwatch", "doctor", "config-check"], timeout=60)
             browser = _browser_smoke(runner, port)
             before = _preservation(runner, container)
@@ -383,7 +386,7 @@ def qualify(args: argparse.Namespace, *, runner: Runner = subprocess.run) -> dic
             _run(runner, ["docker", "restart", container], timeout=120)
             restart_port = _published_port(runner, container)
             _wait_ready(restart_port, args.startup_timeout)
-            _image_runtime_identity(runner, container, args.version)
+            _image_runtime_identity(runner, container, args.version, image_python_version)
             after = _preservation(runner, container)
             if before != after:
                 raise NativeImageError("Settings or managed encryption key changed across same-container restart.")
@@ -399,7 +402,7 @@ def qualify(args: argparse.Namespace, *, runner: Runner = subprocess.run) -> dic
                 "config_digest": platform_row["config"]["digest"],
                 "runtime_ready": bool(startup), "cli": True, "headless_browser": True,
                 "launcher_protocol": launcher_protocol,
-                "python_version": IMAGE_PYTHON_VERSION,
+                "python_version": image_python_version,
                 "same_container_restart": True, "persistence": True,
                 "settings_key_preserved": before,
                 "cli_output_sha256": hashlib.sha256(cli.stdout.encode()).hexdigest(),
@@ -440,6 +443,7 @@ def main() -> int:
     parser.add_argument("--expected-descriptor-sha256", required=True)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--image-python-version", default=IMAGE_PYTHON_VERSION)
     parser.add_argument("--architecture", choices=("amd64", "arm64"), required=True)
     parser.add_argument("--skopeo-image", required=True)
     parser.add_argument("--receipt", type=Path, required=True)

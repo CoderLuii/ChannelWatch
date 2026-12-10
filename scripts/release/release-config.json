@@ -1,13 +1,13 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "image_required": false,
-  "delivery_mode": "app_update",
+  "delivery_mode": "app_update_with_image_refresh",
   "minimum_image_version": "1.5.3",
   "updater_protocol": 4,
   "minimum_launcher_protocol": 4,
-  "recommended_image_version": "1.7.0",
-  "publication_time": "2026-11-24T18:34:52Z",
-  "automatic_install_after": "2026-12-01T18:34:52Z",
+  "recommended_image_version": "1.7.1",
+  "publication_time": "2026-12-10T22:48:49Z",
+  "automatic_install_after": "2026-12-17T22:48:49Z",
   "automatic_install_allowed": false,
   "compatible_source_application_versions": [
     "1.5.3",
@@ -20,7 +20,8 @@
     "1.6.6",
     "1.6.7",
     "1.6.8",
-    "1.6.9"
+    "1.6.9",
+    "1.7.0"
   ],
   "legacy_app_update_sources": [
     "1.4.0",
@@ -35,14 +36,15 @@
     "1.6.6",
     "1.6.7",
     "1.6.8",
-    "1.6.9"
+    "1.6.9",
+    "1.7.0"
   ],
   "compatible_launcher_protocols": [
     4
   ],
   "runtime_generation_required": true,
   "runtime_compatibility_evidence": {},
-  "release_heading": "# ChannelWatch v1.7.0 - Stop daily DVR purge restarts",
+  "release_heading": "# ChannelWatch v1.7.1 - Container security maintenance",
   "verification_assets": true,
   "unpublished_predecessor_tags": [],
   "unpublished_release_tags": [
@@ -55,5 +57,6 @@
     "v1.5.4"
   ],
   "runtime_bootstrap_sha256": "c4574f6c99f39e1e4c009a17139571e2606bc997cf3f266756d50e74762763d3",
-  "minimum_image_sha256": "sha256:c4574f6c99f39e1e4c009a17139571e2606bc997cf3f266756d50e74762763d3"
+  "minimum_image_sha256": "sha256:c4574f6c99f39e1e4c009a17139571e2606bc997cf3f266756d50e74762763d3",
+  "image_python_version": "3.14.11"
 }

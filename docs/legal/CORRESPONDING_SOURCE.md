@@ -8,12 +8,12 @@ This document records the source and notice material for the Debian components i
 
 ## Exact base inputs
 
-- Image index: `docker.io/library/python@sha256:945c2676dc2b18e0c1f16879244122c57c0ffede60006bf3df159c507a31bcae`
-- amd64 manifest: `sha256:7dff173021016c8829ae58d5ce112ffc388073ebe67f351aeb6ba2909e35f847`
-- arm64 manifest: `sha256:bfc44211421123c2c936e22404edef58325b96f184a968c375f5c58798e06c20`
+- Image index: `docker.io/library/python@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7`
+- amd64 manifest: `sha256:8113e7fe6bf6713f1db2c837e440008dee31fa8455f28f7cc9b087044436edba`
+- arm64 manifest: `sha256:50cd40b67cca53cd2d1a860661893145a5e44e81d3beadcddb9577f0d28e69dc`
 - Base: Debian Bookworm Slim. The pinned manifests each contain the same 97 Debian package names and versions; only the architecture differs.
-- Official Python build recipe: [`docker-library/python@601f8899c1bf9f94d598a9bb36bd9192bd0292d3:3.14/slim-bookworm/Dockerfile`](https://github.com/docker-library/python/blob/601f8899c1bf9f94d598a9bb36bd9192bd0292d3/3.14/slim-bookworm/Dockerfile)
-- Python source: [`Python-3.14.9.tar.xz`](https://www.python.org/ftp/python/3.14.9/Python-3.14.9.tar.xz), SHA-256 `e02d9ac21cebda6e46435369744a92c65cc7cd8669697694122cf97ffacd1e53`.
+- Official Python build recipe: [`docker-library/python@9992a90f27bad0eb30bbcacb184aecd202fcb699:3.14/slim-bookworm/Dockerfile`](https://github.com/docker-library/python/blob/9992a90f27bad0eb30bbcacb184aecd202fcb699/3.14/slim-bookworm/Dockerfile)
+- Python source: [`Python-3.14.11.tar.xz`](https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz), SHA-256 `700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335`.
 
 The official recipe verifies that Python checksum, builds with the Debian toolchain, and starts from `debian:bookworm-slim`. Keep the image index pinned; do not substitute a mutable Python tag.
 
@@ -30,7 +30,7 @@ Versions come from `/var/lib/dpkg/status` in the pinned amd64 root filesystem. W
 | Source family | Installed binary packages and source version | Notice/rebuild material |
 |---|---|---|
 | [adduser](https://sources.debian.org/src/adduser/3.134/) | `adduser` `3.134` | GPL-family notice in package copyright |
-| [apt](https://sources.debian.org/src/apt/2.6.1/) | `apt`, `libapt-pkg6.0` `2.6.1` | GPL-family notice in package copyright |
+| [apt](https://sources.debian.org/src/apt/2.6.2/) | `apt`, `libapt-pkg6.0` `2.6.2` | GPL-family notice in package copyright |
 | [base-files](https://sources.debian.org/src/base-files/12.4+deb12u15/) | `base-files` `12.4+deb12u15` | GPL-family notice in package copyright |
 | [base-passwd](https://sources.debian.org/src/base-passwd/3.6.1/) | `base-passwd` `3.6.1` | GPL-family notice in package copyright |
 | [bash](https://sources.debian.org/src/bash/5.2.15-2/) | `bash` binary `5.2.15-2+b13`; source `5.2.15-2` | GPL/GFDL notices in package copyright |
@@ -60,7 +60,7 @@ Versions come from `/var/lib/dpkg/status` in the pinned amd64 root filesystem. W
 | [db5.3](https://sources.debian.org/src/db5.3/5.3.28+dfsg2-1/) | `libdb5.3` `5.3.28+dfsg2-1` | Sleepycat, GPL, and other notices in package copyright |
 | [cdebconf](https://sources.debian.org/src/cdebconf/0.270/) | `libdebconfclient0` `0.270` | GPL-family notice in package copyright |
 | [libffi](https://sources.debian.org/src/libffi/3.4.4-1/) | `libffi8` `3.4.4-1` | MPL-1.1 OR GPL-2.0 OR LGPL-2.1 notice in package copyright |
-| [glibc](https://sources.debian.org/src/glibc/2.36-9+deb12u14/) | `libc-bin`, `libc6` `2.36-9+deb12u14` | LGPL-2.1-family notice in package copyright |
+| [glibc](https://sources.debian.org/src/glibc/2.36-9+deb12u15/) | `libc-bin`, `libc6` `2.36-9+deb12u15` | LGPL-2.1-family notice in package copyright |
 | [libxcrypt](https://sources.debian.org/src/libxcrypt/1%3A4.4.33-2/) | `libcrypt1` `1:4.4.33-2`; source `1:4.4.33-2` | GPL/LGPL notices in package copyright |
 | [libgcrypt20](https://sources.debian.org/src/libgcrypt20/1.10.1-3+deb12u1/) | `libgcrypt20` `1.10.1-3+deb12u1` | Package copyright notice, including LGPL-family material |
 | [gdbm](https://sources.debian.org/src/gdbm/1.23-3/) | `libgdbm6` `1.23-3` | GPL-family notice in package copyright |
@@ -82,7 +82,7 @@ Versions come from `/var/lib/dpkg/status` in the pinned amd64 root filesystem. W
 | [libsemanage](https://sources.debian.org/src/libsemanage/3.4-1/) | `libsemanage-common`, `libsemanage2` `3.4-1`/`3.4-1+b5`; source `3.4-1` | GPL/LGPL notices in package copyright |
 | [libsepol](https://sources.debian.org/src/libsepol/3.4-2.1/) | `libsepol2` `3.4-2.1` | LGPL-2.1 notice in package copyright |
 | [sqlite3](https://sources.debian.org/src/sqlite3/3.40.1-2+deb12u2/) | `libsqlite3-0` `3.40.1-2+deb12u2` | GPL/public-domain notices in package copyright |
-| [openssl](https://snapshot.debian.org/package/openssl/3.0.22-1~deb12u1/) | `libssl3`, `openssl` `3.0.22-1~deb12u1` | GPL/Artistic and other notices in package copyright |
+| [openssl](https://snapshot.debian.org/package/openssl/3.0.22-1~deb12u2/) | `libssl3`, `openssl` `3.0.22-1~deb12u2` | GPL/Artistic and other notices in package copyright |
 | [systemd](https://sources.debian.org/src/systemd/252.39-1~deb12u2/) | `libsystemd0`, `libudev1` `252.39-1~deb12u2` | LGPL/GPL notices in package copyright |
 | [libtasn1-6](https://sources.debian.org/src/libtasn1-6/4.19.0-2+deb12u1/) | `libtasn1-6` `4.19.0-2+deb12u1` | LGPL-family notice in package copyright |
 | [libunistring](https://sources.debian.org/src/libunistring/1.0-2/) | `libunistring2` `1.0-2` | LGPL-3.0-family notice in package copyright |
@@ -94,9 +94,9 @@ Versions come from `/var/lib/dpkg/status` in the pinned amd64 root filesystem. W
 | [sysvinit](https://sources.debian.org/src/sysvinit/3.06-4/) | `sysvinit-utils` `3.06-4` | GPL-family notice in package copyright |
 | [tar](https://sources.debian.org/src/tar/1.34+dfsg-1.2+deb12u1/) | `tar` `1.34+dfsg-1.2+deb12u1` | GPL/LGPL notices in package copyright |
 | [usrmerge](https://sources.debian.org/src/usrmerge/37~deb12u1/) | `usr-is-merged` `37~deb12u1` | GPL-family notice in package copyright |
-| [libzstd](https://sources.debian.org/src/libzstd/1.5.4+dfsg2-5/) | `libzstd1` `1.5.4+dfsg2-5` | BSD/GPL notices in package copyright |
+| [libzstd](https://sources.debian.org/src/libzstd/1.5.4+dfsg2-5+deb12u1/) | `libzstd1` `1.5.4+dfsg2-5+deb12u1` | BSD/GPL notices in package copyright |
 | [xxhash](https://sources.debian.org/src/xxhash/0.8.1-1/) | `libxxhash0` `0.8.1-1` | GPL-family material in package copyright |
-| [zlib](https://sources.debian.org/src/zlib/1%3A1.2.13.dfsg-1/) | `zlib1g` `1:1.2.13.dfsg-1` | Package copyright notice |
+| [zlib](https://sources.debian.org/src/zlib/1%3A1.2.13.dfsg-1+deb12u1/) | `zlib1g` `1:1.2.13.dfsg-1+deb12u1` | Package copyright notice |
 
 ## Python library source
 

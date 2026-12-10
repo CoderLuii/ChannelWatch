@@ -6,6 +6,13 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-10
+
+### Fixed
+
+- Update the container base to include Debian APT and OpenSSL fixes. Pull the new image to receive them.
+- Refresh the frontend lint dependency that handles Windows command arguments.
+
 ## [1.7.0] - 2026-11-24
 
 ### Fixed
@@ -1182,7 +1189,8 @@ All notable changes to this project will be documented in this file. The format 
 
 - Carry forward the project security policy and dependency security updates that existed before the v0.8 hardening work.
 
-[Unreleased]: https://github.com/CoderLuii/ChannelWatch/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/CoderLuii/ChannelWatch/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/CoderLuii/ChannelWatch/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/CoderLuii/ChannelWatch/compare/v1.6.9...v1.7.0
 [1.6.9]: https://github.com/CoderLuii/ChannelWatch/compare/v1.6.8...v1.6.9
 [1.6.8]: https://github.com/CoderLuii/ChannelWatch/compare/v1.6.7...v1.6.8

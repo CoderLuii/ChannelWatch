@@ -143,6 +143,21 @@ def test_pre_image_phase_is_explicit_and_final_phase_requires_native_proof(monke
         assert result.delivery_mode == "app_update_with_image_refresh"
 
 
+def test_refreshed_image_python_must_match_both_native_receipts(native_image_proof):
+    tool = load()
+    directory, archive, descriptor = native_image_proof
+    for architecture in ("amd64", "arm64"):
+        path = directory / f"native-image-{architecture}.json"
+        receipt = json.loads(path.read_text())
+        receipt["python_version"] = "3.14.11"
+        path.write_text(json.dumps(receipt))
+    proof = dict(version="1.6.1", source_commit="f" * 40)
+    assert not tool.verify_optional_native_image_proof(directory, archive, descriptor, **proof)
+    assert tool.verify_optional_native_image_proof(
+        directory, archive, descriptor, **proof, image_python_version="3.14.11"
+    )
+
+
 @pytest.mark.parametrize("raised_floor", ["python", "image", "sources", "key"])
 def test_optional_refresh_never_raises_the_retained_floor_or_changes_trust(monkeypatch, release_161_config, raised_floor):
     tool = load()

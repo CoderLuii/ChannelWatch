@@ -2556,7 +2556,7 @@ def _optional_proof_sha256(path: Path) -> str:
 
 def verify_optional_native_image_proof(
     evidence_directory: Path | None, archive: Path | None, descriptor_path: Path | None,
-    *, version: str, source_commit: str,
+    *, version: str, source_commit: str, image_python_version: str = "3.14.9",
 ) -> bool:
     """Rebind both native image receipts and logs to the sealed OCI bytes."""
     if evidence_directory is None or archive is None or descriptor_path is None:
@@ -2584,7 +2584,7 @@ def verify_optional_native_image_proof(
                 "image_index_digest": descriptor["image_index"]["digest"],
                 "platform_manifest_digest": platform["manifest"]["digest"],
                 "config_digest": platform["config"]["digest"],
-                "launcher_protocol": 4, "python_version": "3.14.9",
+                "launcher_protocol": 4, "python_version": image_python_version,
                 "container_log_sha256": _optional_proof_sha256(evidence_directory / f"native-image-{architecture}.log"),
             }
             if any(row.get(key) != value for key, value in expected.items()):
@@ -2654,13 +2654,21 @@ def apply_optional_base_refresh(
     path = "deploy/docker/Dockerfile"
     if path not in result.triggering_paths or not optional_base_digest_refresh(before.get(path), after.get(path)):
         return result, False
+    image_python_version = config.get("image_python_version")
+    historical = (
+        config.get("version") == "1.6.1"
+        and config.get("compatible_source_application_versions") == ["1.5.3", "1.6.0"]
+        and config.get("legacy_app_update_sources") == ["1.4.0", "1.4.1", "1.4.5", "1.6.0"]
+    )
+    if historical and image_python_version is None:
+        image_python_version = "3.14.9"
     if (
-        public_keys is not None or config.get("version") != "1.6.1"
+        public_keys is not None
+        or not isinstance(image_python_version, str)
+        or re.fullmatch(r"3\.14\.(?:9|[1-9][0-9]+)", image_python_version) is None
         or config.get("minimum_image_version") != "1.5.3"
         or config.get("image_required") is not False
         or config.get("delivery_mode") != "app_update_with_image_refresh"
-        or config.get("compatible_source_application_versions") != ["1.5.3", "1.6.0"]
-        or config.get("legacy_app_update_sources") != ["1.4.0", "1.4.1", "1.4.5", "1.6.0"]
         or args.runtime_catalog is None or args.runtime_capability_evidence is None
     ):
         return result, False
@@ -2687,6 +2695,7 @@ def apply_optional_base_refresh(
     if not args.pre_image_phase and not verify_optional_native_image_proof(
         args.native_image_evidence, args.candidate_image_archive, args.candidate_image_descriptor,
         version=str(config["version"]), source_commit=source_commit,
+        image_python_version=image_python_version,
     ):
         return result, False
     return _impact(set(result.triggering_paths) - {path}, set(result.refresh_paths) | {path}), args.pre_image_phase

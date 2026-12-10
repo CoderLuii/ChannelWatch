@@ -81,7 +81,7 @@ No modifications have been made to the `zeroconf` library itself.
 
 ## Container base packages
 
-The published image contains unmodified Debian Bookworm packages from the official Python 3.14.9 image. Both Python stages use image index `sha256:945c2676dc2b18e0c1f16879244122c57c0ffede60006bf3df159c507a31bcae`. The image retains Debian package copyright files under `/usr/share/doc` and full common-license texts under `/usr/share/common-licenses`.
+The published image contains unmodified Debian Bookworm packages from the official Python 3.14.11 image. Both Python stages use image index `sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7`. The image retains Debian package copyright files under `/usr/share/doc` and full common-license texts under `/usr/share/common-licenses`.
 
 The image and app-update archive include the complete GPL 1.0, GPL 2.0,
 GPL 3.0, LGPL 2.0, LGPL 2.1, LGPL 3.0, and GCC Runtime Library Exception 3.1

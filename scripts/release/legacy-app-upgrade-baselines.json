@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "repository": "coderluii/channelwatch",
-  "target_version": "1.7.1",
+  "target_version": "1.7.2",
   "legacy_sources": [
     "1.4.0",
     "1.4.1",
@@ -16,19 +16,20 @@
     "1.6.7",
     "1.6.8",
     "1.6.9",
-    "1.7.0"
+    "1.7.0",
+    "1.7.1"
   ],
   "qualification_modes": [
     "direct",
     "chained"
   ],
   "bridge_release": {
-    "version": "1.7.0",
-    "source_commit": "9c4b2d1583633d3b894c42477962ce2eb861777a",
-    "catalog_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.0/channelwatch-catalog-v1.7.0.json",
-    "catalog_sha256": "1b2416f7528fd827ecaa633685e94fe87ad0fa87af7e1055b8842b350c0f94d6",
-    "bundle_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.0/channelwatch-app-v1.7.0.zip",
-    "bundle_sha256": "8d66299e61a72c8099da7c30c1e310932fa5fc346e1f9597418ed3d3263ebcb0"
+    "version": "1.7.1",
+    "source_commit": "3a84040cde75fd1d0d7876b6bc184483c65defc4",
+    "catalog_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.1/channelwatch-catalog-v1.7.1.json",
+    "catalog_sha256": "0c93b36ccc93d5a6e9bf782664a8b076c4c7a3364830741cb4675e204d90a73a",
+    "bundle_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.1/channelwatch-app-v1.7.1.zip",
+    "bundle_sha256": "4b1df975e2b783066f8838b43554aa8d2c60b67bba534d5f732bae004aba2c75"
   },
   "signed_overlays": {
     "1.4.1": {

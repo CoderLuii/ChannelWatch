@@ -903,7 +903,7 @@ def test_fixture_defines_exact_six_scenario_matrix_for_both_qualification_modes(
     fixture = json.loads(
         (ROOT / "scripts/release/legacy-app-upgrade-baselines.json").read_text()
     )
-    scenarios = module.validate_baselines(fixture, target_version="1.7.1")
+    scenarios = module.validate_baselines(fixture, target_version="1.7.2")
     assert [row["id"] for row in scenarios] == [
         "stock-1.4.0",
         "overlay-1.4.0-to-1.4.1",
@@ -915,23 +915,23 @@ def test_fixture_defines_exact_six_scenario_matrix_for_both_qualification_modes(
     broken = copy.deepcopy(fixture)
     broken["scenarios"].pop()
     with pytest.raises(module.LegacyAppUpgradeError):
-        module.validate_baselines(broken, target_version="1.7.1")
+        module.validate_baselines(broken, target_version="1.7.2")
 
 
-def test_fixture_binds_exact_immutable_170_bridge():
+def test_fixture_binds_exact_immutable_171_bridge():
     module = load_module()
     fixture = json.loads(
         (ROOT / "scripts/release/legacy-app-upgrade-baselines.json").read_text()
     )
-    module.validate_baselines(fixture, target_version="1.7.1")
+    module.validate_baselines(fixture, target_version="1.7.2")
     assert fixture["qualification_modes"] == ["direct", "chained"]
     assert fixture["bridge_release"] == {
-        "version": "1.7.0",
-        "source_commit": "9c4b2d1583633d3b894c42477962ce2eb861777a",
-        "catalog_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.0/channelwatch-catalog-v1.7.0.json",
-        "catalog_sha256": "1b2416f7528fd827ecaa633685e94fe87ad0fa87af7e1055b8842b350c0f94d6",
-        "bundle_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.0/channelwatch-app-v1.7.0.zip",
-        "bundle_sha256": "8d66299e61a72c8099da7c30c1e310932fa5fc346e1f9597418ed3d3263ebcb0"
+        "version": "1.7.1",
+        "source_commit": "3a84040cde75fd1d0d7876b6bc184483c65defc4",
+        "catalog_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.1/channelwatch-catalog-v1.7.1.json",
+        "catalog_sha256": "0c93b36ccc93d5a6e9bf782664a8b076c4c7a3364830741cb4675e204d90a73a",
+        "bundle_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.1/channelwatch-app-v1.7.1.zip",
+        "bundle_sha256": "4b1df975e2b783066f8838b43554aa8d2c60b67bba534d5f732bae004aba2c75"
     }
 
 
@@ -940,12 +940,12 @@ def test_release_config_requires_exact_legacy_source_contract():
     config = json.loads(
         (ROOT / "scripts/release/release-config.json").read_text()
     )
-    assert module.validate_release_config(config, target_version="1.7.1") == [
-        "1.4.0", "1.4.1", "1.4.5", "1.6.0", "1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8", "1.6.9", "1.7.0"
+    assert module.validate_release_config(config, target_version="1.7.2") == [
+        "1.4.0", "1.4.1", "1.4.5", "1.6.0", "1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8", "1.6.9", "1.7.0", "1.7.1"
     ]
     config["legacy_app_update_sources"].pop()
     with pytest.raises(module.LegacyAppUpgradeError):
-        module.validate_release_config(config, target_version="1.7.1")
+        module.validate_release_config(config, target_version="1.7.2")
 
     historical = {
         "version": "1.6.0",

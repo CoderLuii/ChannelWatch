@@ -23,6 +23,25 @@ async function sheetOffsets(page: Page, selector: string, ms: number) {
   }), { selector, ms })
 }
 
+/** Resolve true when the sheet turns around after reaching its lowest point. */
+async function sheetTurnsAround(page: Page, selector: string) {
+  return page.evaluate((selector) => new Promise<boolean>((resolve) => {
+    const start = performance.now()
+    let lowest = Number.POSITIVE_INFINITY
+    const tick = () => {
+      const el = document.querySelector(selector)
+      if (!el) { resolve(false); return }
+      const transform = getComputedStyle(el).transform
+      const y = new DOMMatrixReadOnly(transform === "none" ? undefined : transform).m42
+      if (y < lowest) lowest = y
+      else if (y > lowest + 1) { resolve(true); return }
+      if (performance.now() - start < 4000) requestAnimationFrame(tick)
+      else resolve(false)
+    }
+    requestAnimationFrame(tick)
+  }), selector)
+}
+
 type ClosingSurface = { state: string | undefined; top: number; opacity: number; durations: number[] }
 type ClosingFrame = { sheet: ClosingSurface | null; overlay: ClosingSurface | null; viewport: number }
 type ClosingEvidence = { trusted: boolean; reduced: boolean; elapsed: number; cleanupReady: boolean; styles: ClosingSurface[]; frames: ClosingFrame[] }
@@ -166,7 +185,8 @@ test.describe("phone sheets", () => {
     await page.goto("/#overview")
     await expect(page.getByTestId("health-verdict")).toBeVisible()
     await page.getByRole("button", { name: "More", exact: true }).click()
-    const sampling = sheetOffsets(page, '[data-testid="mobile-more-sheet"]', 640)
+    const selector = '[data-testid="mobile-more-sheet"]'
+    const turnsAround = sheetTurnsAround(page, selector)
     await page.waitForFunction(() => {
       const el = document.querySelector('[data-testid="mobile-more-sheet"]')
       if (!el) return false
@@ -174,9 +194,9 @@ test.describe("phone sheets", () => {
       return y < el.getBoundingClientRect().height * 0.7
     }, null, { polling: "raf" })
     await page.keyboard.press("Escape")
-    const frames = (await sampling).filter((frame): frame is { t: number; y: number } => frame.y !== null)
-    const lowest = Math.min(...frames.map((frame) => frame.y))
-    expect(frames.at(-1)?.y ?? 0).toBeGreaterThan(lowest)
+    // One continuous observation until the sheet turns around or leaves,
+    // instead of trusting a fixed sampling window on a slow host.
+    expect(await turnsAround).toBe(true)
     await expect(page.getByTestId("mobile-more-sheet")).toHaveCount(0)
   })
 

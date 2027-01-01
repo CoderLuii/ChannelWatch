@@ -1,0 +1,9 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/CoderLuii/ChannelWatch/security/vex/v1.7.2-runtime",
+  "author": "ChannelWatch maintainers",
+  "role": "Project Maintainer",
+  "timestamp": "2027-01-01T10:56:00Z",
+  "version": 1,
+  "statements": []
+}

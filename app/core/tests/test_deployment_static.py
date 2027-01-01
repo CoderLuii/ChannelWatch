@@ -51,7 +51,7 @@ def test_dockerfile_pins_reviewed_official_python_base_for_both_python_stages():
 
     pinned_base = (
         "python:3.14-slim-bookworm@sha256:"
-        "b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7"
+        "4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85"
     )
     assert dockerfile.count(f"FROM {pinned_base}") == 2
     assert f"FROM {pinned_base} AS python-deps" in dockerfile
@@ -114,7 +114,7 @@ def test_dockerfile_builds_static_ui_on_native_build_platform():
 
     assert (
         "FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:"
-        "06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 "
+        "deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f "
         "AS ui-builder"
     ) in dockerfile
     assert "FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/python" not in dockerfile

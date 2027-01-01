@@ -975,16 +975,16 @@ def test_corresponding_source_map_pins_exact_release_sources():
     )
 
     for required in (
-        "b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7",
-        "8113e7fe6bf6713f1db2c837e440008dee31fa8455f28f7cc9b087044436edba",
-        "50cd40b67cca53cd2d1a860661893145a5e44e81d3beadcddb9577f0d28e69dc",
+        "4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85",
+        "e08165d28f0b838b25aba0a791cbea74e5d7e1136c20b45652d70ce0e0663e2a",
+        "424829d39445ded40211563e5d53fa5d492660fd3921e8e6deeb5202e78069ba",
         "9992a90f27bad0eb30bbcacb184aecd202fcb699",
         "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
         "glibc/2.36-9+deb12u15",
         "gcc-12/12.2.0-14+deb12u1",
         "gmp/2%3A6.2.1+dfsg1-1.1",
         "gnutls28/3.7.9-2+deb12u7",
-        "util-linux/2.38.1-5+deb12u3",
+        "util-linux/2.38.1-5+deb12u4",
         "libunistring/1.0-2",
         "openssl/3.0.22-1~deb12u2",
         "zeroconf 0.151.5",
@@ -1057,17 +1057,17 @@ def test_current_release_config_declares_in_app_update_on_published_153_image():
         "scripts/release/release_version_policy.py",
     )
 
-    assert config["version"] == "1.7.1"
+    assert config["version"] == "1.7.2"
     assert config["image_required"] is False
     assert config["delivery_mode"] == "app_update_with_image_refresh"
     assert config["minimum_image_version"] == "1.5.3"
     assert config["updater_protocol"] == 4
     assert config["minimum_launcher_protocol"] == 4
-    assert config["recommended_image_version"] == "1.7.1"
+    assert config["recommended_image_version"] == "1.7.2"
     assert config["publication_time"].endswith("Z")
     assert config["automatic_install_after"].endswith("Z")
     assert config["automatic_install_allowed"] is False
-    assert config["compatible_source_application_versions"] == ["1.5.3", "1.6.0", "1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8", "1.6.9", "1.7.0"]
+    assert config["compatible_source_application_versions"] == ["1.5.3", "1.6.0", "1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8", "1.6.9", "1.7.0", "1.7.1"]
     assert config["compatible_launcher_protocols"] == [4]
     assert config["runtime_generation_required"] is True
     assert not config.get("runtime_variants")
@@ -1088,7 +1088,7 @@ def test_current_release_config_declares_in_app_update_on_published_153_image():
         "v1.5.2",
         "v1.5.4",
     ]
-    assert config["release_heading"] == "# ChannelWatch v1.7.1 - Container security maintenance"
+    assert config["release_heading"] == "# ChannelWatch v1.7.2 - Library security fix and refreshed container base"
     assert config["verification_assets"] is True
     policy = policy_module.validate_release_config(config)
     assert policy.image_milestone is False
@@ -1162,16 +1162,16 @@ def test_current_release_body_uses_public_release_heading_hierarchy(
 
     output = capsys.readouterr().out
     assert output.splitlines()[0] == config["release_heading"]
-    assert re.fullmatch(r"# ChannelWatch v1\.7\.1 - .+", output.splitlines()[0])
+    assert re.fullmatch(r"# ChannelWatch v1\.7\.2 - .+", output.splitlines()[0])
     assert re.findall(r"^# .+$", output, re.MULTILINE) == [
         config["release_heading"]
     ]
     for heading in ("Fixed", "Images", "License and verification"):
         assert f"\n## {heading}\n" in output
     assert "https://channelwatch.coderluii.dev/" in output
-    assert "channelwatch-v1.7.1-THIRD-PARTY-LICENSES.md" in output
-    assert "`coderluii/channelwatch:1.7.1`" in output
-    assert "`ghcr.io/coderluii/channelwatch:1.7.1`" in output
+    assert "channelwatch-v1.7.2-THIRD-PARTY-LICENSES.md" in output
+    assert "`coderluii/channelwatch:1.7.2`" in output
+    assert "`ghcr.io/coderluii/channelwatch:1.7.2`" in output
     assert "scratch/" not in output
     assert "C:\\" not in output
     assert "file://" not in output
@@ -1292,11 +1292,11 @@ def test_release_version_surfaces_use_current_release():
         release_url=None,
     )
 
-    assert metadata["version"] == "1.7.1"
-    assert metadata["versionTag"] == "v1.7.1"
-    assert metadata["dockerTag"] == "1.7.1"
-    assert metadata["helmChartVersion"] == "1.7.1"
-    assert metadata["helmAppVersion"] == "1.7.1"
+    assert metadata["version"] == "1.7.2"
+    assert metadata["versionTag"] == "v1.7.2"
+    assert metadata["dockerTag"] == "1.7.2"
+    assert metadata["helmChartVersion"] == "1.7.2"
+    assert metadata["helmAppVersion"] == "1.7.2"
 
 
 def test_release_body_for_120_links_license_and_sbom_assets(
@@ -3307,7 +3307,7 @@ def test_release_workflow_serializes_publication_and_preserves_immutability():
     assert '--minimum-image-version "${minimum_image_version}"' in workflow
     assert workflow.count(
         '--image-index-digest "$(jq -r \'.minimum_image_sha256\' scripts/release/release-config.json)"'
-        ) == 14
+        ) == 15
     assert '--bundle "dist/candidate-one/channelwatch-app-v${version}.zip"' in workflow
     assert '--bundle "dist/update/channelwatch-app-${RELEASE_TAG}.zip"' in workflow
     candidate_canary = workflow.split(
@@ -5037,6 +5037,8 @@ def _release_candidate_repository(tmp_path, mutation, *, files=None, release="1.
         previous = base = "0e670ed61849ebdb613cc985573aeba14aee1e10"
     if release == "1.7.1":
         previous = base = "9c4b2d1583633d3b894c42477962ce2eb861777a"
+    if release == "1.7.2":
+        previous = base = "3a84040cde75fd1d0d7876b6bc184483c65defc4"
     repository = tmp_path / "release.git"
     environment = {
         **os.environ,
@@ -5077,7 +5079,7 @@ def _release_candidate_repository(tmp_path, mutation, *, files=None, release="1.
         parents.extend(["-p", side])
     message = tag + ("\n\nextra body\n" if mutation == "body" else "\n")
     candidate = git("commit-tree", tree, *parents, message=message)
-    git("update-ref", {"1.6.4": "refs/tags/v1.6.3", "1.6.5": "refs/tags/v1.6.4", "1.6.6": "refs/tags/v1.6.5", "1.6.7": "refs/tags/v1.6.6", "1.6.8": "refs/tags/v1.6.7", "1.6.9": "refs/tags/v1.6.8", "1.7.0": "refs/tags/v1.6.9", "1.7.1": "refs/tags/v1.7.0"}[release], previous)
+    git("update-ref", {"1.6.4": "refs/tags/v1.6.3", "1.6.5": "refs/tags/v1.6.4", "1.6.6": "refs/tags/v1.6.5", "1.6.7": "refs/tags/v1.6.6", "1.6.8": "refs/tags/v1.6.7", "1.6.9": "refs/tags/v1.6.8", "1.7.0": "refs/tags/v1.6.9", "1.7.1": "refs/tags/v1.7.0", "1.7.2": "refs/tags/v1.7.1"}[release], previous)
     git("update-ref", f"refs/tags/{tag}", candidate)
     git("update-ref", "refs/remotes/origin/main", base if mutation == "main" else candidate)
     if mutation == "wrong-predecessor":
@@ -5216,7 +5218,7 @@ def test_release_preflight_workflow_shell_requires_real_local_qualification(
         "scripts/release/verify-release-timing.py",
         "scripts/release/verify-local-qualification.py",
         "scripts/release/release-config.json",
-        "deploy/security/channelwatch-v1.7.1.openvex.json",
+        "deploy/security/channelwatch-v1.7.2.openvex.json",
         "docs/releases/CHANGELOG.md", "app/ui/package.json", "app/ui/pnpm-lock.yaml",
     )
     files = {name: (ROOT / name).read_text(encoding="utf-8") for name in paths}
@@ -5226,7 +5228,7 @@ def test_release_preflight_workflow_shell_requires_real_local_qualification(
         if step.get("name") == "Verify release identity and local qualification"
     )
     repository, environment, git, tag, candidate, base = _release_candidate_repository(
-        tmp_path, "main" if mutation == "main" else None, files=files, release="1.7.1",
+        tmp_path, "main" if mutation == "main" else None, files=files, release="1.7.2",
     )
     git("update-ref", "refs/heads/main", base if mutation == "main" else candidate)
     git("symbolic-ref", "HEAD", "refs/heads/main")
@@ -5251,7 +5253,7 @@ def test_release_preflight_workflow_shell_requires_real_local_qualification(
     }
     record = {
         "schema": 1, "type": "maintainer_local", "repository": "CoderLuii/ChannelWatch",
-        "actor": "CoderLuii", "tag": tag, "version": "1.7.1",
+        "actor": "CoderLuii", "tag": tag, "version": "1.7.2",
         "source_commit": candidate, "source_tree": git("rev-parse", f"{candidate}^{{tree}}"),
         "workflow_sha256": hashlib.sha256(files[paths[0]].encode()).hexdigest(),
         "release_config_sha256": hashlib.sha256(
@@ -6644,3 +6646,18 @@ def test_release_policy_rejects_missing_current_openvex(tmp_path: Path):
     source.write_text('__version__ = "1.5.0"\n', encoding="utf-8")
     with pytest.raises(ValueError, match="Release VEX document is missing"):
         module.verify_release_source(tmp_path, "1.5.0")
+
+
+def test_release_workflow_version_gates_include_current_release():
+    """Every per-version gate in the release workflow must admit the current target."""
+    workflow = (ROOT / ".github/workflows/docker-publish.yml").read_text(encoding="utf-8")
+    version = json.loads(
+        (ROOT / "scripts/release/release-config.json").read_text(encoding="utf-8")
+    )["version"]
+    gate_lines = [
+        line for line in workflow.splitlines()
+        if '= "1.' in line and ("release-config.json" in line or '"${version}"' in line)
+    ]
+    assert gate_lines
+    for line in gate_lines:
+        assert f'= "{version}"' in line, line.strip()[:160]

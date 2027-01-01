@@ -8,9 +8,9 @@ This document records the source and notice material for the Debian components i
 
 ## Exact base inputs
 
-- Image index: `docker.io/library/python@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7`
-- amd64 manifest: `sha256:8113e7fe6bf6713f1db2c837e440008dee31fa8455f28f7cc9b087044436edba`
-- arm64 manifest: `sha256:50cd40b67cca53cd2d1a860661893145a5e44e81d3beadcddb9577f0d28e69dc`
+- Image index: `docker.io/library/python@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85`
+- amd64 manifest: `sha256:e08165d28f0b838b25aba0a791cbea74e5d7e1136c20b45652d70ce0e0663e2a`
+- arm64 manifest: `sha256:424829d39445ded40211563e5d53fa5d492660fd3921e8e6deeb5202e78069ba`
 - Base: Debian Bookworm Slim. The pinned manifests each contain the same 97 Debian package names and versions; only the architecture differs.
 - Official Python build recipe: [`docker-library/python@9992a90f27bad0eb30bbcacb184aecd202fcb699:3.14/slim-bookworm/Dockerfile`](https://github.com/docker-library/python/blob/9992a90f27bad0eb30bbcacb184aecd202fcb699/3.14/slim-bookworm/Dockerfile)
 - Python source: [`Python-3.14.11.tar.xz`](https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz), SHA-256 `700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335`.
@@ -54,7 +54,7 @@ Versions come from `/var/lib/dpkg/status` in the pinned amd64 root filesystem. W
 | [acl](https://sources.debian.org/src/acl/2.3.1-3/) | `libacl1` `2.3.1-3` | GPL/LGPL notices in package copyright |
 | [attr](https://sources.debian.org/src/attr/1%3A2.5.1-4/) | `libattr1` `1:2.5.1-4` | GPL/LGPL notices in package copyright |
 | [audit](https://sources.debian.org/src/audit/1%3A3.0.9-1/) | `libaudit-common`, `libaudit1` `1:3.0.9-1` | GPL/LGPL notices in package copyright |
-| [util-linux](https://sources.debian.org/src/util-linux/2.38.1-5+deb12u3/) | `bsdutils`, `libblkid1`, `libmount1`, `libsmartcols1`, `libuuid1`, `mount`, `util-linux`, `util-linux-extra` `2.38.1-5+deb12u3` | Mixed GPL/LGPL/BSD notices in package copyright |
+| [util-linux](https://sources.debian.org/src/util-linux/2.38.1-5+deb12u4/) | `bsdutils`, `libblkid1`, `libmount1`, `libsmartcols1`, `libuuid1`, `mount`, `util-linux`, `util-linux-extra` `2.38.1-5+deb12u4` | Mixed GPL/LGPL/BSD notices in package copyright |
 | [libcap-ng](https://sources.debian.org/src/libcap-ng/0.8.3-1/) | `libcap-ng0` binary `0.8.3-1+b3`; source `0.8.3-1` | GPL/LGPL notices in package copyright |
 | [libcap2](https://sources.debian.org/src/libcap2/1%3A2.66-4+deb12u3/) | `libcap2` binary `1:2.66-4+deb12u3+b1`; source `1:2.66-4+deb12u3` | Package copyright notice |
 | [db5.3](https://sources.debian.org/src/db5.3/5.3.28+dfsg2-1/) | `libdb5.3` `5.3.28+dfsg2-1` | Sleepycat, GPL, and other notices in package copyright |
@@ -74,7 +74,7 @@ Versions come from `/var/lib/dpkg/status` in the pinned amd64 root filesystem. W
 | [libmd](https://sources.debian.org/src/libmd/1.0.4-2/) | `libmd0` `1.0.4-2` | GPL/LGPL notices in package copyright |
 | [ncurses](https://sources.debian.org/src/ncurses/6.4-4/) | `libncursesw6`, `libtinfo6`, `ncurses-base`, `ncurses-bin` `6.4-4` | Mixed notices in package copyright |
 | [p11-kit](https://sources.debian.org/src/p11-kit/0.24.1-2/) | `libp11-kit0` `0.24.1-2` | LGPL-2.1 notice in package copyright |
-| [pam](https://sources.debian.org/src/pam/1.5.2-6+deb12u2/) | `libpam-modules`, `libpam-modules-bin`, `libpam-runtime`, `libpam0g` `1.5.2-6+deb12u2` | GPL/LGPL notices in package copyright |
+| [pam](https://sources.debian.org/src/pam/1.5.2-6+deb12u3/) | `libpam-modules`, `libpam-modules-bin`, `libpam-runtime`, `libpam0g` `1.5.2-6+deb12u3` | GPL/LGPL notices in package copyright |
 | [pcre2](https://snapshot.debian.org/package/pcre2/10.42-1+deb12u2/) | `libpcre2-8-0` `10.42-1+deb12u2` | GPL-family material in package copyright |
 | [readline](https://sources.debian.org/src/readline/8.2-1.3/) | `libreadline8`, `readline-common` `8.2-1.3` | GPL/GFDL notices in package copyright |
 | [libseccomp](https://sources.debian.org/src/libseccomp/2.5.4-1+deb12u1/) | `libseccomp2` `2.5.4-1+deb12u1` | LGPL-2.1 notice in package copyright |
@@ -86,7 +86,7 @@ Versions come from `/var/lib/dpkg/status` in the pinned amd64 root filesystem. W
 | [systemd](https://sources.debian.org/src/systemd/252.39-1~deb12u2/) | `libsystemd0`, `libudev1` `252.39-1~deb12u2` | LGPL/GPL notices in package copyright |
 | [libtasn1-6](https://sources.debian.org/src/libtasn1-6/4.19.0-2+deb12u1/) | `libtasn1-6` `4.19.0-2+deb12u1` | LGPL-family notice in package copyright |
 | [libunistring](https://sources.debian.org/src/libunistring/1.0-2/) | `libunistring2` `1.0-2` | LGPL-3.0-family notice in package copyright |
-| [shadow](https://sources.debian.org/src/shadow/1%3A4.13+dfsg1-1+deb12u2/) | `login`, `passwd` `1:4.13+dfsg1-1+deb12u2` | Package copyright notice |
+| [shadow](https://sources.debian.org/src/shadow/1%3A4.13.1+dfsg1-0+deb12u1/) | `login`, `passwd` `1:4.13.1+dfsg1-0+deb12u1` | Package copyright notice |
 | [mawk](https://sources.debian.org/src/mawk/1.3.4.20200120-3.1/) | `mawk` `1.3.4.20200120-3.1` | GPL-2.0-family notice in package copyright |
 | [netbase](https://sources.debian.org/src/netbase/6.4/) | `netbase` `6.4` | GPL-family notice in package copyright |
 | [perl](https://sources.debian.org/src/perl/5.36.0-7+deb12u4/) | `perl-base` `5.36.0-7+deb12u4` | GPL/Artistic/LGPL notices in package copyright |

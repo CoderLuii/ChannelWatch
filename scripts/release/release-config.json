@@ -1,13 +1,13 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "image_required": false,
   "delivery_mode": "app_update_with_image_refresh",
   "minimum_image_version": "1.5.3",
   "updater_protocol": 4,
   "minimum_launcher_protocol": 4,
-  "recommended_image_version": "1.7.1",
-  "publication_time": "2026-12-10T22:48:49Z",
-  "automatic_install_after": "2026-12-17T22:48:49Z",
+  "recommended_image_version": "1.7.2",
+  "publication_time": "2027-01-01T10:56:00Z",
+  "automatic_install_after": "2027-01-08T10:56:00Z",
   "automatic_install_allowed": false,
   "compatible_source_application_versions": [
     "1.5.3",
@@ -21,7 +21,8 @@
     "1.6.7",
     "1.6.8",
     "1.6.9",
-    "1.7.0"
+    "1.7.0",
+    "1.7.1"
   ],
   "legacy_app_update_sources": [
     "1.4.0",
@@ -37,14 +38,15 @@
     "1.6.7",
     "1.6.8",
     "1.6.9",
-    "1.7.0"
+    "1.7.0",
+    "1.7.1"
   ],
   "compatible_launcher_protocols": [
     4
   ],
   "runtime_generation_required": true,
   "runtime_compatibility_evidence": {},
-  "release_heading": "# ChannelWatch v1.7.1 - Container security maintenance",
+  "release_heading": "# ChannelWatch v1.7.2 - Library security fix and refreshed container base",
   "verification_assets": true,
   "unpublished_predecessor_tags": [],
   "unpublished_release_tags": [

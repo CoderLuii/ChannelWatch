@@ -34,6 +34,7 @@ LEGACY_SOURCE_CONTRACTS = {
     "1.6.9": ["1.4.0", "1.4.1", "1.4.5", "1.6.0", "1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8"],
     "1.7.0": ["1.4.0", "1.4.1", "1.4.5", "1.6.0", "1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8", "1.6.9"],
     "1.7.1": ["1.4.0", "1.4.1", "1.4.5", "1.6.0", "1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8", "1.6.9", "1.7.0"],
+    "1.7.2": ["1.4.0", "1.4.1", "1.4.5", "1.6.0", "1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8", "1.6.9", "1.7.0", "1.7.1"],
 }
 QUALIFICATION_MODES = ("direct", "chained")
 SCENARIOS = [
@@ -93,6 +94,14 @@ BRIDGE_RELEASE_170 = {
     "catalog_sha256": "1b2416f7528fd827ecaa633685e94fe87ad0fa87af7e1055b8842b350c0f94d6",
     "bundle_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.0/channelwatch-app-v1.7.0.zip",
     "bundle_sha256": "8d66299e61a72c8099da7c30c1e310932fa5fc346e1f9597418ed3d3263ebcb0"
+}
+BRIDGE_RELEASE_171 = {
+    "version": "1.7.1",
+    "source_commit": "3a84040cde75fd1d0d7876b6bc184483c65defc4",
+    "catalog_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.1/channelwatch-catalog-v1.7.1.json",
+    "catalog_sha256": "0c93b36ccc93d5a6e9bf782664a8b076c4c7a3364830741cb4675e204d90a73a",
+    "bundle_url": "https://github.com/CoderLuii/ChannelWatch/releases/download/v1.7.1/channelwatch-app-v1.7.1.zip",
+    "bundle_sha256": "4b1df975e2b783066f8838b43554aa8d2c60b67bba534d5f732bae004aba2c75"
 }
 
 
@@ -261,6 +270,7 @@ def aggregate(
             "1.6.9": BRIDGE_RELEASE_168,
             "1.7.0": BRIDGE_RELEASE_169,
             "1.7.1": BRIDGE_RELEASE_170,
+            "1.7.2": BRIDGE_RELEASE_171,
         }.get(target_version, BRIDGE_RELEASE_160)
         rollback_version = (
             expected_bridge["version"]

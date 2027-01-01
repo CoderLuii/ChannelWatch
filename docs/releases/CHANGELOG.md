@@ -6,6 +6,13 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.7.2] - 2027-01-01
+
+### Fixed
+
+- Refresh frontend libraries with upstream security fixes.
+- Refresh the container base image. Pull the new image to receive it.
+
 ## [1.7.1] - 2026-12-10
 
 ### Fixed
@@ -1189,7 +1196,8 @@ All notable changes to this project will be documented in this file. The format 
 
 - Carry forward the project security policy and dependency security updates that existed before the v0.8 hardening work.
 
-[Unreleased]: https://github.com/CoderLuii/ChannelWatch/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/CoderLuii/ChannelWatch/compare/v1.7.2...HEAD
+[1.7.2]: https://github.com/CoderLuii/ChannelWatch/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/CoderLuii/ChannelWatch/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/CoderLuii/ChannelWatch/compare/v1.6.9...v1.7.0
 [1.6.9]: https://github.com/CoderLuii/ChannelWatch/compare/v1.6.8...v1.6.9
